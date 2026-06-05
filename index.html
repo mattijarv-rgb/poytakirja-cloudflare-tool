@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pöytäkirjatiivistelmä</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle">Pöytäkirjatiivistelmä</h1>
+        <p>Liitä pöytäkirjan PDF-linkki tai lataa PDF-tiedosto. Työkalu tuottaa tiiviin HTML-muotoisen päätöstiivistelmän.</p>
+      </section>
+
+      <form id="summaryForm" class="form">
+        <div class="field">
+          <label for="pdfUrl">PDF-linkki</label>
+          <input type="url" id="pdfUrl" name="pdfUrl" placeholder="https://example.fi/poytakirja.pdf" autocomplete="url">
+        </div>
+
+        <div class="field">
+          <label for="pdfFile">PDF-tiedosto</label>
+          <input type="file" id="pdfFile" name="pdfFile" accept="application/pdf,.pdf">
+        </div>
+
+        <button type="submit" id="summarizeButton">Tee tiivistelmä</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section class="result-section" aria-labelledby="resultTitle">
+        <h2 id="resultTitle">Valmis HTML</h2>
+        <label for="result" class="visually-hidden">Valmis HTML-tiivistelma</label>
+        <textarea id="result" readonly rows="14"></textarea>
+
+        <div class="actions">
+        <button type="button" id="copyButton">Kopioi HTML</button>
+          <button type="button" id="downloadButton">Lataa .html</button>
+        </div>
+      </section>
+
+      <p class="reminder">Tarkista ennen julkaisua pykälänumerot, nimet, päivämäärät, euromäärät ja jatkokäsittelyyn menevät asiat.</p>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
